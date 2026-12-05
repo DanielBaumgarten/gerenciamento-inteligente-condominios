@@ -8,6 +8,12 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum StatusOcorrencia {
+     ABERTA
+     EM_ANDAMENTO
+     CONCLUIDA
+}
+
 model Morador {
   id           Int          @id @default(autoincrement())
   nome         String
@@ -36,7 +42,7 @@ model Ocorrencia {
   id           Int                @id @default(autoincrement())
   titulo       String
   descricao    String
-  status       String             @default("ABERTA")
+  status StatusOcorrencia         @default(ABERTA)
   criadaEm     DateTime           @default(now())
 
   moradorId    Int
