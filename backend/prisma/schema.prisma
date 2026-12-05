@@ -9,9 +9,46 @@ datasource db {
 }
 
 model Morador {
-  id           Int    @id @default(autoincrement())
+  id           Int          @id @default(autoincrement())
   nome         String
-  email        String @unique
+  email        String       @unique
   senha        String
   apartamento  String
+
+  ocorrencias  Ocorrencia[]
+}
+
+model Sindico {
+  id           Int          @id @default(autoincrement())
+  nome         String
+  email        String       @unique
+  senha        String
+}
+
+model Comunicado {
+  id           Int          @id @default(autoincrement())
+  titulo       String
+  mensagem     String
+  criadoEm     DateTime     @default(now())
+}
+
+model Ocorrencia {
+  id           Int                @id @default(autoincrement())
+  titulo       String
+  descricao    String
+  status       String             @default("ABERTA")
+  criadaEm     DateTime           @default(now())
+
+  moradorId    Int
+  morador      Morador            @relation(fields: [moradorId], references: [id])
+
+  fotos        FotoOcorrencia[]
+}
+
+model FotoOcorrencia {
+  id            Int          @id @default(autoincrement())
+  url           String
+
+  ocorrenciaId  Int
+  ocorrencia    Ocorrencia   @relation(fields: [ocorrenciaId], references: [id])
 }
