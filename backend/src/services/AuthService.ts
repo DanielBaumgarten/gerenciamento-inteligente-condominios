@@ -25,12 +25,19 @@ export class AuthService {
 
     const morador = await prisma.morador.create({
       data: {
-        nome: data.nome,
-        email: data.email,
-        senha: senhaHash,
-        apartamento: data.apartamento,
-      },
-    });
+      nome: data.nome,
+      email: data.email,
+      senha: senhaHash,
+      apartamento: data.apartamento,
+    },
+      select: {
+      id: true,
+      nome: true,
+      email: true,
+      apartamento: true,
+      createdAt: true,
+    },
+  });
 
     return morador;
   }
