@@ -1,4 +1,5 @@
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 import { prisma } from "../config/prisma";
 
 interface RegisterData {
@@ -32,5 +33,47 @@ export class AuthService {
     });
 
     return morador;
+  }
+
+  async login(email: string, senha: string) {
+    const morador = await prisma.morador.findUnique({
+      where: {
+        email,
+      },
+    });
+
+    if (!morador) {
+      throw new Error("Email ou senha inválidos");
+    }
+
+    const senhaValida = await bcrypt.compare(
+      senha,
+      morador.senha
+    );
+
+    if (!senhaValida) {
+      throw new Error("Email ou senha inválidos");
+    }
+
+    const token = jwt.sign(
+      {
+        id: morador.id,
+        email: morador.email,
+      },
+      process.env.JWT_SECRET as string,
+      {
+        expiresIn: "1d",
+      }
+    );
+
+    return {
+      token,
+      usuario: {
+        id: morador.id,
+        nome: morador.nome,
+        email: morador.email,
+        apartamento: morador.apartamento,
+      },
+    };
   }
 }
