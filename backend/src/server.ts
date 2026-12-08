@@ -1,12 +1,11 @@
 import express from "express";
+import authRoutes from "./routes/auth.routes";
 
 const app = express();
 
 app.use(express.json());
 
-app.get("/", (req, res) => {
-  res.send("API Gestão Inteligente de Condomínios");
-});
+app.use("/auth", authRoutes);
 
 app.listen(3000, () => {
   console.log("Servidor executando na porta 3000");
