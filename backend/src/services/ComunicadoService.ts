@@ -30,10 +30,12 @@ export class ComunicadoService {
 
     if (!comunicado) {
       throw new Error("Comunicado não encontrado");
-    }
+    }  
 
     return comunicado;
   }
+
+  
   async update(
   id: number,
   titulo: string,
