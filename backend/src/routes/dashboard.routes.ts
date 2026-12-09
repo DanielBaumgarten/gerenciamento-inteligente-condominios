@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { DashboardController } from "../controllers/DashboardController";
 import { authMiddleware } from "../middlewares/auth.middleware";
+import { roleMiddleware } from "../middlewares/role.middleware";
 
 const router = Router();
 
@@ -10,6 +11,7 @@ const dashboardController =
 router.get(
   "/",
   authMiddleware,
+  roleMiddleware("SINDICO"),
   dashboardController.index
 );
 
