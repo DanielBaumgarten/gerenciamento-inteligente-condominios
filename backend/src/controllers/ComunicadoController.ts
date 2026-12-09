@@ -62,4 +62,49 @@ export class ComunicadoController {
       });
     }
   }
+    async update(req: Request, res: Response) {
+    try {
+      const { id } = req.params;
+      const { titulo, mensagem } = req.body;
+
+      const comunicadoService = new ComunicadoService();
+
+      const comunicado = await comunicadoService.update(
+        Number(id),
+        titulo,
+        mensagem
+      );
+
+      return res.status(200).json(comunicado);
+
+    } catch (error) {
+      return res.status(400).json({
+        error:
+          error instanceof Error
+            ? error.message
+            : "Erro interno",
+      });
+    }
+  }
+
+    async delete(req: Request, res: Response) {
+    try {
+      const { id } = req.params;
+
+      const comunicadoService = new ComunicadoService();
+
+      const resultado =
+        await comunicadoService.delete(Number(id));
+
+      return res.status(200).json(resultado);
+
+    } catch (error) {
+      return res.status(400).json({
+        error:
+          error instanceof Error
+            ? error.message
+            : "Erro interno",
+      });
+    }
+  }
 }

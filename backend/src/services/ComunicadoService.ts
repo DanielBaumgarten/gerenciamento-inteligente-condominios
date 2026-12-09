@@ -34,4 +34,51 @@ export class ComunicadoService {
 
     return comunicado;
   }
+  async update(
+  id: number,
+  titulo: string,
+  mensagem: string
+) 
+  {
+    const comunicado = await prisma.comunicado.findUnique({
+      where: {
+        id,
+      },
+    });
+
+    if (!comunicado) {
+      throw new Error("Comunicado não encontrado");
+    }
+
+    return await prisma.comunicado.update({
+      where: {
+        id,
+      },
+      data: {
+        titulo,
+        mensagem,
+      },
+    });
+  }
+    async delete(id: number) {
+    const comunicado = await prisma.comunicado.findUnique({
+      where: {
+        id,
+      },
+    });
+
+    if (!comunicado) {
+      throw new Error("Comunicado não encontrado");
+    }
+
+    await prisma.comunicado.delete({
+      where: {
+        id,
+      },
+    });
+
+    return {
+      message: "Comunicado removido com sucesso",
+    };
+  }
 }

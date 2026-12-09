@@ -21,5 +21,16 @@ router.get(
   authMiddleware,
   comunicadoController.findById
 );
+router.put(
+  "/:id",
+  authMiddleware,
+  comunicadoController.update
+);
+router.delete(
+  "/:id",
+  authMiddleware,
+  comunicadoController.delete
+);
+
 
 export default router;
