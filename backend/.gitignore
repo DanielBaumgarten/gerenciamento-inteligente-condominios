@@ -1,5 +1,13 @@
-node_modules
-# Keep environment variables out of version control
-.env
+# Dependências
+node_modules/
 
-/generated/prisma
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Arquivos compilados
+dist/
+
+# Prisma Client gerado anteriormente
+/generated/prisma/
