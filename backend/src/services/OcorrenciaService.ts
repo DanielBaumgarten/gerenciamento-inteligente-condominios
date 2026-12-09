@@ -57,4 +57,39 @@ async findById(id: number) {
   return ocorrencia;
 }
 
+  async updateStatus(
+  id: number,
+  status: "ABERTA" | "EM_ANDAMENTO" | "CONCLUIDA"
+) {
+  const ocorrencia = await prisma.ocorrencia.findUnique({
+    where: {
+      id,
+    },
+  });
+
+  if (!ocorrencia) {
+    throw new Error("Ocorrência não encontrada");
+  }
+
+  const statusPermitidos = [
+    "ABERTA",
+    "EM_ANDAMENTO",
+    "CONCLUIDA",
+  ];
+
+  if (!statusPermitidos.includes(status)) {
+    throw new Error("Status inválido");
+  }
+
+  return await prisma.ocorrencia.update({
+    where: {
+      id,
+    },
+    data: {
+      status,
+    },
+  });
+}
+    
+
 }

@@ -63,6 +63,30 @@ export class OcorrenciaController {
             : "Erro interno",
         });
     }
+    
     }
+    async updateStatus(req: Request, res: Response) {
+  try {
+    const { id } = req.params;
+    const { status } = req.body;
+
+    const ocorrenciaService = new OcorrenciaService();
+
+    const ocorrencia = await ocorrenciaService.updateStatus(
+      Number(id),
+      status
+    );
+
+    return res.status(200).json(ocorrencia);
+
+  } catch (error) {
+    return res.status(400).json({
+      error:
+        error instanceof Error
+          ? error.message
+          : "Erro interno",
+    });
+  }
+}
 }
 

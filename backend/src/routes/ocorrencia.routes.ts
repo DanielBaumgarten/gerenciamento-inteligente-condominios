@@ -21,5 +21,10 @@ router.get(
   authMiddleware,
   ocorrenciaController.findById
 );
+router.put(
+  "/:id",
+  authMiddleware,
+  ocorrenciaController.updateStatus
+);
 
 export default router;
