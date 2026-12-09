@@ -2,6 +2,8 @@ import { Request, Response } from "express";
 import { OcorrenciaService } from "../services/OcorrenciaService";
 
 export class OcorrenciaController {
+
+  // CRIAR OCORRÊNCIA
   async create(req: Request, res: Response) {
     try {
       const { titulo, descricao } = req.body;
@@ -15,6 +17,7 @@ export class OcorrenciaController {
       });
 
       return res.status(201).json(ocorrencia);
+
     } catch (error) {
       return res.status(400).json({
         error:
@@ -23,70 +26,89 @@ export class OcorrenciaController {
             : "Erro interno",
       });
     }
-
   }
+
+  // LISTAR OCORRÊNCIAS
   async findAll(req: Request, res: Response) {
-  try {
-    const ocorrenciaService = new OcorrenciaService();
-
-    const ocorrencias = await ocorrenciaService.findAll();
-
-    return res.status(200).json(ocorrencias);
-
-  } catch (error) {
-    return res.status(400).json({
-      error:
-        error instanceof Error
-          ? error.message
-          : "Erro interno",
-    });
-  }
-}
-
-    async findById(req: Request, res: Response) {
     try {
-     const { id } = req.params;
+      const ocorrenciaService = new OcorrenciaService();
 
-     const ocorrenciaService = new OcorrenciaService();
+      const ocorrencias = await ocorrenciaService.findAll(
+        req.userId,
+        req.userPerfil
+      );
 
-     const ocorrencia = await ocorrenciaService.findById(
-        Number(id)
-        );
-
-        return res.status(200).json(ocorrencia);
+      return res.status(200).json(ocorrencias);
 
     } catch (error) {
       return res.status(400).json({
         error:
-            error instanceof Error
+          error instanceof Error
             ? error.message
             : "Erro interno",
-        });
+      });
     }
-    
-    }
-    async updateStatus(req: Request, res: Response) {
-  try {
-    const { id } = req.params;
-    const { status } = req.body;
+  }
 
-    const ocorrenciaService = new OcorrenciaService();
+  // BUSCAR POR ID
+  async findById(req: Request, res: Response) {
+    try {
+      const id = Number(req.params.id);
 
-    const ocorrencia = await ocorrenciaService.updateStatus(
-      Number(id),
-      status
-    );
+      const ocorrenciaService = new OcorrenciaService();
 
-    return res.status(200).json(ocorrencia);
+      const ocorrencia = await ocorrenciaService.findById(
+        id,
+        req.userId,
+        req.userPerfil
+      );
 
-  } catch (error) {
-    return res.status(400).json({
-      error:
+      return res.status(200).json(ocorrencia);
+
+    } catch (error) {
+      const mensagem =
         error instanceof Error
           ? error.message
-          : "Erro interno",
-    });
+          : "Erro interno";
+
+      const status =
+        mensagem === "Acesso negado" ? 403 :
+        mensagem === "Ocorrência não encontrada" ? 404 : 400;
+
+      return res.status(status).json({
+        error: mensagem,
+      });
+    }
   }
-}
+
+  // ATUALIZAR STATUS
+  async updateStatus(req: Request, res: Response) {
+    try {
+      const id = Number(req.params.id);
+      const { status } = req.body;
+
+      const ocorrenciaService = new OcorrenciaService();
+
+      const ocorrencia = await ocorrenciaService.updateStatus(
+        id,
+        status
+      );
+
+      return res.status(200).json(ocorrencia);
+
+    } catch (error) {
+      const mensagem =
+        error instanceof Error
+          ? error.message
+          : "Erro interno";
+
+      const status =
+        mensagem === "Ocorrência não encontrada" ? 404 : 400;
+
+      return res.status(status).json({
+        error: mensagem,
+      });
+    }
+  }
 }
 
