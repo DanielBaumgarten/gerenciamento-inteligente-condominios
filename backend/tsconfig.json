@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
 
@@ -21,6 +20,10 @@
 
     "verbatimModuleSyntax": false
   },
-  "include": ["src/**/*"],
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.d.ts",
+    "src/**/*.tsx"
+  ],
   "exclude": ["node_modules", "dist"]
 }
