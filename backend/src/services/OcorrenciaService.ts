@@ -18,4 +18,43 @@ export class OcorrenciaService {
 
     return ocorrencia;
   }
+  async findAll() {
+  return await prisma.ocorrencia.findMany({
+    include: {
+      morador: {
+        select: {
+          id: true,
+          nome: true,
+          email: true,
+          apartamento: true,
+        },
+      },
+    },
+  });
+}
+
+async findById(id: number) {
+  const ocorrencia = await prisma.ocorrencia.findUnique({
+    where: {
+      id,
+    },
+    include: {
+      morador: {
+        select: {
+          id: true,
+          nome: true,
+          email: true,
+          apartamento: true,
+        },
+      },
+    },
+  });
+
+  if (!ocorrencia) {
+    throw new Error("Ocorrência não encontrada");
+  }
+
+  return ocorrencia;
+}
+
 }

@@ -11,5 +11,15 @@ router.post(
   authMiddleware,
   ocorrenciaController.create
 );
+router.get(
+  "/",
+  authMiddleware,
+  ocorrenciaController.findAll
+);
+router.get(
+  "/:id",
+  authMiddleware,
+  ocorrenciaController.findById
+);
 
 export default router;
