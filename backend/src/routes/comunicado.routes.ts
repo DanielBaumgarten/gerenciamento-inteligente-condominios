@@ -11,5 +11,15 @@ router.post(
   authMiddleware,
   comunicadoController.create
 );
+router.get(
+  "/",
+  authMiddleware,
+  comunicadoController.findAll
+);
+router.get(
+  "/:id",
+  authMiddleware,
+  comunicadoController.findById
+);
 
 export default router;

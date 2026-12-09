@@ -24,4 +24,42 @@ export class ComunicadoController {
       });
     }
   }
+  async findAll(req: Request, res: Response) {
+    try {
+      const comunicadoService = new ComunicadoService();
+
+      const comunicados = await comunicadoService.findAll();
+
+      return res.status(200).json(comunicados);
+
+    } catch (error) {
+      return res.status(400).json({
+        error:
+          error instanceof Error
+            ? error.message
+            : "Erro interno",
+      });
+    }
+}
+  async findById(req: Request, res: Response) {
+    try {
+      const { id } = req.params;
+
+      const comunicadoService = new ComunicadoService();
+
+      const comunicado = await comunicadoService.findById(
+        Number(id)
+      );
+
+      return res.status(200).json(comunicado);
+
+    } catch (error) {
+      return res.status(400).json({
+        error:
+          error instanceof Error
+          ? error.message
+          : "Erro interno",
+      });
+    }
+  }
 }
