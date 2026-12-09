@@ -1,0 +1,27 @@
+import { Request, Response } from "express";
+import { OcorrenciaService } from "../services/OcorrenciaService";
+
+export class OcorrenciaController {
+  async create(req: Request, res: Response) {
+    try {
+      const { titulo, descricao } = req.body;
+
+      const ocorrenciaService = new OcorrenciaService();
+
+      const ocorrencia = await ocorrenciaService.create({
+        titulo,
+        descricao,
+        moradorId: req.userId,
+      });
+
+      return res.status(201).json(ocorrencia);
+    } catch (error) {
+      return res.status(400).json({
+        error:
+          error instanceof Error
+            ? error.message
+            : "Erro interno",
+      });
+    }
+  }
+}

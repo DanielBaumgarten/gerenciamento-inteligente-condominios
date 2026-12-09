@@ -1,9 +1,11 @@
 import express from "express";
 import authRoutes from "./routes/auth.routes";
+import ocorrenciaRoutes from "./routes/ocorrencia.routes";
 
 const app = express();
 
 app.use(express.json());
+app.use("/ocorrencias", ocorrenciaRoutes);
 
 app.use("/auth", authRoutes);
 
