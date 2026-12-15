@@ -185,13 +185,17 @@ export default function DashboardSindico() {
               <h3>Moradores</h3>
 
               <p>
-                Gerencie os moradores cadastrados e suas
-                informações.
+                Cadastre, consulte, edite e gerencie os moradores
+                do condomínio.
               </p>
 
-              <span className="management-status">
-                Módulo em preparação
-              </span>
+              <button
+                type="button"
+                className="management-button"
+                onClick={() => navigate("/sindico/moradores")}
+              >
+                Gerenciar Moradores →
+              </button>
             </div>
 
             <div className="management-card">
