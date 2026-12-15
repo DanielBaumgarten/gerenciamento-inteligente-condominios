@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import {  useNavigate,  useSearchParams,} from "react-router-dom";
 import axios from "axios";
 import { api } from "../../services/api";
 import "./Login.css";
@@ -19,7 +19,8 @@ interface LoginResponse {
 
 export default function Login() {
   const navigate = useNavigate();
-
+  const [searchParams] = useSearchParams();
+  const sessaoExpirada = searchParams.get("motivo") === "sessao-expirada";
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [mostrarSenha, setMostrarSenha] = useState(false);
@@ -139,7 +140,12 @@ export default function Login() {
             Acesse sua conta para gerenciar solicitações e avisos.
           </p>
 
-          <form onSubmit={handleLogin}>
+          {sessaoExpirada && (
+          <div className="login-error" role="alert">
+            Sua sessão expirou. Faça login novamente para continuar.
+          </div>
+        )}
+                <form onSubmit={handleLogin}>
             <div className="form-group">
               <label htmlFor="email">E-mail cadastrado</label>
 
