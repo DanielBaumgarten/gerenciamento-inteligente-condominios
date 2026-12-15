@@ -24,8 +24,8 @@ interface Usuario {
 }
 
 export default function DashboardMorador() {
+    
   const navigate = useNavigate();
-
   const [ocorrencias, setOcorrencias] = useState<Ocorrencia[]>([]);
   const [comunicados, setComunicados] = useState<Comunicado[]>([]);
   const [carregando, setCarregando] = useState(true);
@@ -206,14 +206,14 @@ export default function DashboardMorador() {
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  className="nova-ocorrencia-button"
-                  disabled
-                  title="Funcionalidade em desenvolvimento"
+            <button
+                type="button"
+                className="nova-ocorrencia-button"
+                onClick={() => navigate("/morador/nova-ocorrencia")}
                 >
-                  + Nova Ocorrência
-                </button>
+                + Nova Ocorrência
+            </button>
+
               </div>
 
               <div className="morador-list">

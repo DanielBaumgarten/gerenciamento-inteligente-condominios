@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import {
   BrowserRouter,
   Navigate,
@@ -8,9 +10,12 @@ import {
 import Login from "../pages/Login/Login";
 import DashboardSindico from "../pages/DashboardSindico/DashboardSindico";
 import DashboardMorador from "../pages/DashboardMorador/DashboardMorador";
+import NovaOcorrencia from "../pages/NovaOcorrencia/NovaOcorrencia";
 
+// Perfis disponíveis
 type Perfil = "MORADOR" | "SINDICO";
 
+// Recuperar perfil autenticado
 function obterPerfil(): Perfil | null {
   const token = sessionStorage.getItem("token");
   const usuarioSalvo = sessionStorage.getItem("usuario");
@@ -35,44 +40,14 @@ function obterPerfil(): Perfil | null {
   return null;
 }
 
-function PaginaTemporaria({ perfil }: { perfil: Perfil }) {
-  const usuarioSalvo = sessionStorage.getItem("usuario");
-
-  let nome = "Usuário";
-
-  try {
-    if (usuarioSalvo) {
-      nome = JSON.parse(usuarioSalvo).nome || "Usuário";
-    }
-  } catch {
-    nome = "Usuário";
-  }
-
-  function sair() {
-    sessionStorage.removeItem("token");
-    sessionStorage.removeItem("usuario");
-    window.location.href = "/login";
-  }
-
-  return (
-    <div style={{ padding: 40, fontFamily: "Arial, sans-serif" }}>
-      <h1>
-        {perfil === "SINDICO"
-          ? "Dashboard do Síndico"
-          : "Dashboard do Morador"}
-      </h1>
-
-      <p>Bem-vindo, {nome}!</p>
-      <p>Autenticação realizada com sucesso.</p>
-
-      <button type="button" onClick={sair}>
-        Sair
-      </button>
-    </div>
-  );
-}
-
-function RotaProtegida({ perfil }: { perfil: Perfil }) {
+// Proteger rotas por perfil
+function RotaProtegida({
+  perfil,
+  children,
+}: {
+  perfil: Perfil;
+  children: ReactNode;
+}) {
   const perfilAtual = obterPerfil();
 
   if (!perfilAtual) {
@@ -92,20 +67,24 @@ function RotaProtegida({ perfil }: { perfil: Perfil }) {
     );
   }
 
-  if (perfil === "SINDICO") {
-  return <DashboardSindico />;
+  return <>{children}</>;
 }
 
-  return <DashboardMorador />;
-  
-}
-
+// Rotas da aplicação
 export default function AppRoutes() {
   const perfil = obterPerfil();
 
   return (
     <BrowserRouter>
       <Routes>
+
+        {/* ROTA INICIAL */}
+        <Route
+          path="/"
+          element={<Navigate to="/login" replace />}
+        />
+
+        {/* LOGIN */}
         <Route
           path="/login"
           element={
@@ -124,20 +103,42 @@ export default function AppRoutes() {
           }
         />
 
+        {/* DASHBOARD DO SÍNDICO */}
         <Route
           path="/sindico/dashboard"
-          element={<RotaProtegida perfil="SINDICO" />}
+          element={
+            <RotaProtegida perfil="SINDICO">
+              <DashboardSindico />
+            </RotaProtegida>
+          }
         />
 
+        {/* DASHBOARD DO MORADOR */}
         <Route
           path="/morador/dashboard"
-          element={<RotaProtegida perfil="MORADOR" />}
+          element={
+            <RotaProtegida perfil="MORADOR">
+              <DashboardMorador />
+            </RotaProtegida>
+          }
         />
 
+        {/* NOVA OCORRÊNCIA */}
+        <Route
+          path="/morador/nova-ocorrencia"
+          element={
+            <RotaProtegida perfil="MORADOR">
+              <NovaOcorrencia />
+            </RotaProtegida>
+          }
+        />
+
+        {/* ROTAS NÃO ENCONTRADAS */}
         <Route
           path="*"
-          element={<Navigate to="/login" replace />}
+          element={<Navigate to="/" replace />}
         />
+
       </Routes>
     </BrowserRouter>
   );

@@ -1,0 +1,273 @@
+.nova-ocorrencia-page {
+  min-height: 100vh;
+  background: #f4f7fc;
+  color: #10264b;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.nova-ocorrencia-header {
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 18px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.nova-ocorrencia-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nova-ocorrencia-logo {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #07348f;
+  color: white;
+  font-size: 25px;
+}
+
+.nova-ocorrencia-brand strong {
+  display: block;
+  color: #07348f;
+  font-size: 20px;
+}
+
+.nova-ocorrencia-brand small {
+  display: block;
+  color: #718096;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.voltar-button {
+  background: #eaf0ff;
+  color: #07348f;
+  border: 1px solid #cbd9ef;
+  padding: 11px 17px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.voltar-button:hover {
+  background: #dce7ff;
+}
+
+.nova-ocorrencia-content {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 45px 25px;
+}
+
+.nova-ocorrencia-intro {
+  margin-bottom: 30px;
+}
+
+.nova-ocorrencia-label {
+  color: #e66c00;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.2px;
+}
+
+.nova-ocorrencia-intro h1 {
+  color: #08275f;
+  font-size: 32px;
+  margin: 12px 0;
+}
+
+.nova-ocorrencia-intro p {
+  color: #718096;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.nova-ocorrencia-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 35px;
+  box-shadow: 0 5px 20px rgba(8, 39, 95, 0.04);
+}
+
+.nova-form-group {
+  margin-bottom: 28px;
+}
+
+.nova-form-group label {
+  display: block;
+  color: #142b50;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.nova-form-group input[type="text"],
+.nova-form-group textarea {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 14px;
+  color: #142b50;
+  background: white;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.nova-form-group textarea {
+  resize: vertical;
+  min-height: 140px;
+}
+
+.nova-form-group input:focus,
+.nova-form-group textarea:focus {
+  border-color: #07348f;
+  box-shadow: 0 0 0 3px rgba(7, 52, 143, 0.1);
+}
+
+.nova-form-group > small {
+  display: block;
+  margin-top: 8px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.nova-upload-area {
+  border: 2px dashed #cbd9ef;
+  border-radius: 12px;
+  padding: 28px;
+  text-align: center;
+  background: #f8faff;
+}
+
+.nova-upload-icon {
+  display: block;
+  font-size: 32px;
+  color: #07348f;
+}
+
+.nova-upload-area p {
+  font-size: 14px;
+  font-weight: bold;
+  color: #08275f;
+}
+
+.nova-upload-area small {
+  display: block;
+  color: #718096;
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+
+.nova-upload-area input {
+  max-width: 100%;
+  color: #718096;
+  font-size: 12px;
+}
+
+.nova-fotos-selecionadas {
+  margin-top: 15px;
+  background: #eaf0ff;
+  padding: 15px;
+  border-radius: 9px;
+  color: #07348f;
+  font-size: 12px;
+}
+
+.nova-fotos-selecionadas ul {
+  margin-bottom: 0;
+  padding-left: 20px;
+}
+
+.nova-ocorrencia-error,
+.nova-ocorrencia-success {
+  padding: 14px;
+  border-radius: 9px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.nova-ocorrencia-error {
+  background: #fff0f0;
+  border: 1px solid #f2b5b5;
+  color: #b42318;
+}
+
+.nova-ocorrencia-success {
+  background: #e8f8ed;
+  border: 1px solid #a7e3b6;
+  color: #166534;
+}
+
+.nova-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 25px;
+}
+
+.nova-cancelar-button,
+.nova-salvar-button {
+  border-radius: 9px;
+  padding: 13px 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.nova-cancelar-button {
+  background: white;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+}
+
+.nova-salvar-button {
+  background: #f47700;
+  color: white;
+  border: none;
+}
+
+.nova-salvar-button:hover {
+  background: #dd6900;
+}
+
+.nova-salvar-button:disabled,
+.nova-cancelar-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .nova-ocorrencia-header {
+    padding: 15px;
+    flex-wrap: wrap;
+  }
+
+  .nova-ocorrencia-content {
+    padding: 30px 15px;
+  }
+
+  .nova-ocorrencia-intro h1 {
+    font-size: 26px;
+  }
+
+  .nova-ocorrencia-card {
+    padding: 22px;
+  }
+
+  .nova-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .nova-form-actions button {
+    width: 100%;
+  }
+}
