@@ -1,0 +1,355 @@
+.dashboard-morador {
+  min-height: 100vh;
+  background: #f4f7fc;
+  color: #10264b;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* CABEÇALHO */
+
+.morador-header {
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 18px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.morador-brand,
+.morador-user {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.morador-logo {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #07348f;
+  color: white;
+  font-size: 25px;
+}
+
+.morador-brand strong {
+  display: block;
+  color: #07348f;
+  font-size: 20px;
+}
+
+.morador-brand small,
+.morador-user-info span {
+  display: block;
+  color: #718096;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.morador-user-info {
+  text-align: right;
+}
+
+.morador-user-info strong {
+  font-size: 13px;
+}
+
+.morador-user button {
+  background: #fff2e8;
+  border: 1px solid #ffd1ae;
+  color: #d65b00;
+  padding: 10px 17px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* CONTEÚDO */
+
+.morador-content {
+  max-width: 1350px;
+  margin: 0 auto;
+  padding: 45px 30px;
+}
+
+.morador-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 35px;
+}
+
+.morador-label {
+  color: #e66c00;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.2px;
+}
+
+.morador-welcome h1 {
+  font-size: 32px;
+  margin: 12px 0;
+  color: #08275f;
+}
+
+.morador-welcome p {
+  color: #718096;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.morador-profile {
+  background: #07348f;
+  color: #ff9800;
+  padding: 12px 20px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* INDICADORES */
+
+.morador-indicators {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.morador-indicator {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 5px 20px rgba(8, 39, 95, 0.04);
+}
+
+.morador-indicator span {
+  display: block;
+  color: #718096;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.morador-indicator strong {
+  display: block;
+  font-size: 37px;
+  margin: 18px 0 12px;
+  color: #07348f;
+}
+
+.morador-indicator small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.morador-indicator.orange strong {
+  color: #ed7600;
+}
+
+.morador-indicator.blue strong {
+  color: #2563eb;
+}
+
+.morador-indicator.green strong {
+  color: #16a34a;
+}
+
+/* SEÇÕES */
+
+.morador-section {
+  margin-top: 45px;
+}
+
+.morador-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.morador-section-heading h2 {
+  color: #08275f;
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.morador-section-heading p {
+  color: #718096;
+  font-size: 14px;
+}
+
+.nova-ocorrencia-button {
+  background: #f47700;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.nova-ocorrencia-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* OCORRÊNCIAS */
+
+.morador-list {
+  display: grid;
+  gap: 15px;
+}
+
+.morador-ocorrencia-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.morador-ocorrencia-card h3 {
+  color: #08275f;
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+
+.morador-ocorrencia-card p {
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.morador-ocorrencia-card small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.morador-status {
+  height: fit-content;
+  padding: 9px 13px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.morador-status.aberta {
+  background: #fff2e8;
+  color: #ed7600;
+}
+
+.morador-status.em_andamento {
+  background: #eaf0ff;
+  color: #2563eb;
+}
+
+.morador-status.concluida {
+  background: #e8f8ed;
+  color: #16a34a;
+}
+
+/* COMUNICADOS */
+
+.morador-comunicados {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.morador-comunicado-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 25px;
+}
+
+.morador-comunicado-card small {
+  color: #ed7600;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.morador-comunicado-card h3 {
+  color: #08275f;
+  font-size: 17px;
+  margin: 15px 0 10px;
+}
+
+.morador-comunicado-card p {
+  color: #718096;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* MENSAGENS */
+
+.morador-message,
+.morador-empty {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  color: #718096;
+}
+
+.morador-error {
+  background: #fff0f0;
+  border: 1px solid #f2b5b5;
+  color: #b42318;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1000px) {
+  .morador-indicators {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .morador-welcome,
+  .morador-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .morador-comunicados {
+    grid-template-columns: 1fr;
+  }
+
+  .morador-ocorrencia-card {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 500px) {
+  .morador-header {
+    padding: 15px;
+  }
+
+  .morador-brand small {
+    display: none;
+  }
+
+  .morador-content {
+    padding: 25px 15px;
+  }
+
+  .morador-welcome h1 {
+    font-size: 26px;
+  }
+
+  .morador-indicators {
+    grid-template-columns: 1fr;
+  }
+}

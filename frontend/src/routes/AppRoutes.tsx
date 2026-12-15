@@ -7,6 +7,7 @@ import {
 
 import Login from "../pages/Login/Login";
 import DashboardSindico from "../pages/DashboardSindico/DashboardSindico";
+import DashboardMorador from "../pages/DashboardMorador/DashboardMorador";
 
 type Perfil = "MORADOR" | "SINDICO";
 
@@ -95,7 +96,7 @@ function RotaProtegida({ perfil }: { perfil: Perfil }) {
   return <DashboardSindico />;
 }
 
-  return <PaginaTemporaria perfil="MORADOR" />;
+  return <DashboardMorador />;
   
 }
 
