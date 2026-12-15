@@ -204,13 +204,17 @@ export default function DashboardSindico() {
               <h3>Comunicados</h3>
 
               <p>
-                Publique avisos e mantenha os moradores
-                informados.
+                Publique avisos, consulte e gerencie os comunicados
+                do condomínio.
               </p>
 
-              <span className="management-status">
-                Módulo em preparação
-              </span>
+              <button
+                type="button"
+                className="management-button"
+                onClick={() => navigate("/sindico/comunicados")}
+              >
+                Gerenciar Comunicados →
+              </button>
             </div>
           </div>
         </section>

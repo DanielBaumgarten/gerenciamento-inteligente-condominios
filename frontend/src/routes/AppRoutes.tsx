@@ -13,6 +13,7 @@ import DashboardMorador from "../pages/DashboardMorador/DashboardMorador";
 import NovaOcorrencia from "../pages/NovaOcorrencia/NovaOcorrencia";
 import GestaoOcorrencias from "../pages/GestaoOcorrencias/GestaoOcorrencias";
 import GestaoMoradores from "../pages/GestaoMoradores/GestaoMoradores";
+import GestaoComunicados from "../pages/GestaoComunicados/GestaoComunicados";
 
 // Perfis disponíveis no sistema
 type Perfil = "MORADOR" | "SINDICO";
@@ -159,6 +160,16 @@ export default function AppRoutes() {
           element={
             <RotaProtegida perfil="SINDICO">
               <GestaoMoradores />
+            </RotaProtegida>
+          }
+        />
+        
+        {/* GESTÃO DE COMUNICADOS DO SÍNDICO */}
+        <Route
+          path="/sindico/comunicados"
+          element={
+            <RotaProtegida perfil="SINDICO">
+              <GestaoComunicados />
             </RotaProtegida>
           }
         />
