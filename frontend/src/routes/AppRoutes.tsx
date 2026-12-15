@@ -11,11 +11,12 @@ import Login from "../pages/Login/Login";
 import DashboardSindico from "../pages/DashboardSindico/DashboardSindico";
 import DashboardMorador from "../pages/DashboardMorador/DashboardMorador";
 import NovaOcorrencia from "../pages/NovaOcorrencia/NovaOcorrencia";
+import GestaoOcorrencias from "../pages/GestaoOcorrencias/GestaoOcorrencias";
 
-// Perfis disponíveis
+// Perfis disponíveis no sistema
 type Perfil = "MORADOR" | "SINDICO";
 
-// Recuperar perfil autenticado
+// Recupera o perfil do usuário autenticado
 function obterPerfil(): Perfil | null {
   const token = sessionStorage.getItem("token");
   const usuarioSalvo = sessionStorage.getItem("usuario");
@@ -40,7 +41,7 @@ function obterPerfil(): Perfil | null {
   return null;
 }
 
-// Proteger rotas por perfil
+// Protege as rotas conforme o perfil
 function RotaProtegida({
   perfil,
   children,
@@ -50,10 +51,12 @@ function RotaProtegida({
 }) {
   const perfilAtual = obterPerfil();
 
+  // Usuário não autenticado
   if (!perfilAtual) {
     return <Navigate to="/login" replace />;
   }
 
+  // Usuário tentando acessar outro perfil
   if (perfilAtual !== perfil) {
     return (
       <Navigate
@@ -109,6 +112,16 @@ export default function AppRoutes() {
           element={
             <RotaProtegida perfil="SINDICO">
               <DashboardSindico />
+            </RotaProtegida>
+          }
+        />
+
+        {/* GESTÃO DE OCORRÊNCIAS DO SÍNDICO */}
+        <Route
+          path="/sindico/ocorrencias"
+          element={
+            <RotaProtegida perfil="SINDICO">
+              <GestaoOcorrencias />
             </RotaProtegida>
           }
         />

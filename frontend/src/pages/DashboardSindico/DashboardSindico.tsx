@@ -160,19 +160,23 @@ export default function DashboardSindico() {
           </div>
 
           <div className="management-grid">
-            <div className="management-card">
-              <span className="management-icon">▤</span>
+           <div className="management-card">
+            <span className="management-icon">▤</span>
 
               <h3>Ocorrências</h3>
 
               <p>
-                Consulte solicitações e acompanhe o andamento
-                das ocorrências.
+                Consulte as solicitações, visualize fotos e atualize
+                o andamento das ocorrências.
               </p>
 
-              <span className="management-status">
-                Módulo em preparação
-              </span>
+              <button
+                type="button"
+                className="management-button"
+                onClick={() => navigate("/sindico/ocorrencias")}
+              >
+                Gerenciar Ocorrências →
+              </button>
             </div>
 
             <div className="management-card">

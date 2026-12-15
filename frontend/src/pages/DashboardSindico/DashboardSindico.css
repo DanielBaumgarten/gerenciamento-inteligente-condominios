@@ -200,46 +200,76 @@
   margin-top: 25px;
 }
 
-.management-card {
-  background: white;
-  padding: 28px;
-  border-radius: 15px;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 5px 20px rgba(8, 39, 95, 0.04);
-}
+/* BOTÕES DE GERENCIAMENTO */
 
-.management-icon {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  background: #eaf0ff;
-  color: #07348f;
-  border-radius: 12px;
-  font-size: 25px;
-}
+.management-card .management-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 
-.management-card h3 {
-  color: #08275f;
-  margin-top: 22px;
-  font-size: 18px;
-}
+  background-color: #07348f;
+  color: #ff9800;
 
-.management-card p {
-  color: #718096;
+  border: 1px solid #07348f;
+  border-radius: 10px;
+
+  padding: 13px 20px;
+  margin-top: 15px;
+
   font-size: 13px;
-  line-height: 1.7;
-  min-height: 65px;
+  font-weight: 700;
+  font-family: inherit;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.management-status {
-  display: inline-block;
-  margin-top: 10px;
-  background: #f1f5f9;
-  color: #64748b;
-  padding: 9px 13px;
-  border-radius: 8px;
-  font-size: 12px;
+.management-card .management-button:hover {
+  background-color: #05286e;
+  color: #ffb347;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(7, 52, 143, 0.2);
+}
+
+.management-card .management-button:focus-visible {
+  outline: 3px solid #ff9800;
+  outline-offset: 3px;
+}
+
+.management-card .management-button:active {
+  transform: translateY(0);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 500px) {
+  .dashboard-header {
+    padding: 15px;
+  }
+
+  .dashboard-brand small {
+    display: none;
+  }
+
+  .dashboard-user {
+    gap: 10px;
+  }
+
+  .dashboard-content {
+    padding: 25px 15px;
+  }
+
+  .dashboard-welcome h1 {
+    font-size: 26px;
+  }
+
+  .dashboard-indicators {
+    grid-template-columns: 1fr;
+  }
+
+  .management-card .management-button {
+    width: 100%;
+  }
 }
 
 /* MENSAGENS */
@@ -305,5 +335,60 @@
 
   .dashboard-indicators {
     grid-template-columns: 1fr;
+  }
+  
+  .management-button {
+    background: #f47700;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+  }
+
+  .management-button:hover {
+    background: #dd6900;
+  }
+  /* BOTÕES DE GERENCIAMENTO */
+
+  .management-card .management-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #07348f;
+    color: #ff9800;
+
+    border: 1px solid #07348f;
+    border-radius: 10px;
+
+    padding: 13px 20px;
+    margin-top: 15px;
+
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .management-card .management-button:hover {
+    background-color: #05286e;
+    color: #ffb347;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(7, 52, 143, 0.2);
+  }
+
+  .management-card .management-button:focus-visible {
+    outline: 3px solid #ff9800;
+    outline-offset: 3px;
+  }
+
+  .management-card .management-button:active {
+    transform: translateY(0);
   }
 }
