@@ -6,6 +6,7 @@ import {
 } from "react-router-dom";
 
 import Login from "../pages/Login/Login";
+import DashboardSindico from "../pages/DashboardSindico/DashboardSindico";
 
 type Perfil = "MORADOR" | "SINDICO";
 
@@ -90,7 +91,12 @@ function RotaProtegida({ perfil }: { perfil: Perfil }) {
     );
   }
 
-  return <PaginaTemporaria perfil={perfil} />;
+  if (perfil === "SINDICO") {
+  return <DashboardSindico />;
+}
+
+  return <PaginaTemporaria perfil="MORADOR" />;
+  
 }
 
 export default function AppRoutes() {
