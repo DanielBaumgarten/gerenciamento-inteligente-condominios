@@ -17,7 +17,7 @@ interface Notificacoes {
   erros: number;
 }
 
-interface CriarComunicadoResponse {
+interface ComunicadoResponse {
   comunicado: Comunicado;
   notificacoes: Notificacoes;
 }
@@ -50,6 +50,7 @@ export default function GestaoComunicados() {
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
   const [busca, setBusca] = useState("");
 
+  // LISTAR COMUNICADOS
   async function carregarComunicados() {
     setCarregando(true);
 
@@ -68,6 +69,7 @@ export default function GestaoComunicados() {
     void carregarComunicados();
   }, []);
 
+  // ABRIR CADASTRO
   function abrirCadastro() {
     setFormulario(formularioInicial);
     setEditandoId(null);
@@ -76,6 +78,7 @@ export default function GestaoComunicados() {
     setMensagem("");
   }
 
+  // ABRIR EDIÇÃO
   function abrirEdicao(comunicado: Comunicado) {
     setFormulario({
       titulo: comunicado.titulo,
@@ -88,19 +91,26 @@ export default function GestaoComunicados() {
     setMensagem("");
   }
 
+  // CANCELAR
   function cancelarFormulario() {
     setMostrarFormulario(false);
     setEditandoId(null);
     setFormulario(formularioInicial);
   }
 
-  async function salvarComunicado(event: FormEvent<HTMLFormElement>) {
+  // CRIAR OU ATUALIZAR COMUNICADO
+  async function salvarComunicado(
+    event: FormEvent<HTMLFormElement>
+  ) {
     event.preventDefault();
 
     setErro("");
     setMensagem("");
 
-    if (!formulario.titulo.trim() || !formulario.mensagem.trim()) {
+    if (
+      !formulario.titulo.trim() ||
+      !formulario.mensagem.trim()
+    ) {
       setErro("Preencha o título e a mensagem do comunicado.");
       return;
     }
@@ -108,37 +118,49 @@ export default function GestaoComunicados() {
     setSalvando(true);
 
     try {
-      if (editandoId !== null) {
-        await api.put(`/comunicados/${editandoId}`, {
-          titulo: formulario.titulo.trim(),
-          mensagem: formulario.mensagem.trim(),
-        });
+      const dados = {
+        titulo: formulario.titulo.trim(),
+        mensagem: formulario.mensagem.trim(),
+      };
 
-        setMensagem("Comunicado atualizado com sucesso.");
-      } else {
-        const resposta = await api.post<CriarComunicadoResponse>(
-          "/comunicados",
-          {
-            titulo: formulario.titulo.trim(),
-            mensagem: formulario.mensagem.trim(),
-          }
+      const foiAtualizacao = editandoId !== null;
+
+      let resposta;
+
+      if (foiAtualizacao) {
+        resposta = await api.put<ComunicadoResponse>(
+          `/comunicados/${editandoId}`,
+          dados
         );
+      } else {
+        resposta = await api.post<ComunicadoResponse>(
+          "/comunicados",
+          dados
+        );
+      }
 
-        const notificacoes = resposta.data.notificacoes;
+      const notificacoes = resposta.data.notificacoes;
 
-        if (notificacoes?.enviados > 0 && notificacoes.erros === 0) {
-          setMensagem(
-            "Comunicado publicado e envio de e-mail de teste solicitado com sucesso."
-          );
-        } else {
-          setMensagem(
-            "Comunicado publicado. Verifique o resultado do envio de e-mail."
-          );
-        }
+      if (
+        notificacoes?.enviados > 0 &&
+        notificacoes.erros === 0
+      ) {
+        setMensagem(
+          foiAtualizacao
+            ? "Comunicado atualizado e envio de e-mail de teste solicitado com sucesso."
+            : "Comunicado publicado e envio de e-mail de teste solicitado com sucesso."
+        );
+      } else {
+        setMensagem(
+          foiAtualizacao
+            ? "Comunicado atualizado. Verifique o resultado do envio de e-mail."
+            : "Comunicado publicado. Verifique o resultado do envio de e-mail."
+        );
       }
 
       cancelarFormulario();
       await carregarComunicados();
+
     } catch (error) {
       if (axios.isAxiosError(error)) {
         const mensagemApi = error.response?.data?.error;
@@ -157,6 +179,7 @@ export default function GestaoComunicados() {
     }
   }
 
+  // EXCLUIR COMUNICADO
   async function excluirComunicado(comunicado: Comunicado) {
     const confirmar = window.confirm(
       `Deseja realmente excluir o comunicado "${comunicado.titulo}"?`
@@ -183,6 +206,7 @@ export default function GestaoComunicados() {
     }
   }
 
+  // BUSCAR COMUNICADOS
   const comunicadosFiltrados = comunicados.filter((comunicado) => {
     const termo = busca.toLowerCase().trim();
 
@@ -192,8 +216,30 @@ export default function GestaoComunicados() {
     );
   });
 
+  // FORMATAR DATA
   function formatarData(data: string) {
     return new Date(data).toLocaleDateString("pt-BR");
+  }
+
+  // IDENTIFICAR DATA DE PUBLICAÇÃO OU ATUALIZAÇÃO
+  function obterDataComunicado(comunicado: Comunicado) {
+    const dataCriacao = new Date(comunicado.criadoEm);
+
+    if (!comunicado.atualizadoEm) {
+      return `Publicado em ${formatarData(comunicado.criadoEm)}`;
+    }
+
+    const dataAtualizacao = new Date(comunicado.atualizadoEm);
+
+    const foiAtualizado =
+      dataAtualizacao.getTime() >
+      dataCriacao.getTime() + 1000;
+
+    if (foiAtualizado) {
+      return `Atualizado em ${formatarData(comunicado.atualizadoEm)}`;
+    }
+
+    return `Publicado em ${formatarData(comunicado.criadoEm)}`;
   }
 
   return (
@@ -304,18 +350,20 @@ export default function GestaoComunicados() {
                 />
               </div>
 
-              {editandoId === null && (
-                <div className="gc-email-info">
-                  <strong>Notificação por e-mail</strong>
+              <div className="gc-email-info">
+                <strong>Notificação por e-mail</strong>
 
-                  <p>
-                    Ao publicar, o sistema solicitará o envio
-                    de uma notificação utilizando o Resend.
-                    Atualmente, o envio está configurado para
-                    um endereço de teste.
-                  </p>
-                </div>
-              )}
+                <p>
+                  {editandoId !== null
+                    ? "Ao salvar as alterações, o sistema solicitará o envio de uma nova notificação pelo Resend."
+                    : "Ao publicar o comunicado, o sistema solicitará o envio de uma notificação pelo Resend."}
+                </p>
+
+                <p>
+                  Atualmente, o envio está configurado para
+                  um endereço de teste.
+                </p>
+              </div>
 
               <div className="gc-form-actions">
                 <button
@@ -380,7 +428,7 @@ export default function GestaoComunicados() {
                   <div className="gc-comunicado-topo">
                     <div>
                       <small>
-                        Publicado em {formatarData(comunicado.criadoEm)}
+                        {obterDataComunicado(comunicado)}
                       </small>
 
                       <h3>{comunicado.titulo}</h3>

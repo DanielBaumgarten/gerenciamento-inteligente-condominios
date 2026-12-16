@@ -37,12 +37,12 @@ model Sindico {
 }
 
 model Comunicado {
-  id           Int          @id @default(autoincrement())
+  id           Int      @id @default(autoincrement())
   titulo       String
   mensagem     String
 
-  criadoEm     DateTime     @default(now())
-  atualizadoEm DateTime     @updatedAt
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @default(now()) @updatedAt
 }
 
 model Ocorrencia {

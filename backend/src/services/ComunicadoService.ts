@@ -8,9 +8,28 @@ interface CreateComunicadoData {
 
 export class ComunicadoService {
 
-  async create(data: CreateComunicadoData) {
+  // ENVIAR NOTIFICAÇÃO DE TESTE
+  private async notificar(
+    titulo: string,
+    mensagem: string
+  ) {
+    const destinatarios = process.env.RESEND_TEST_EMAIL
+      ? [process.env.RESEND_TEST_EMAIL]
+      : [];
 
+    const emailService = new EmailService();
+
+    return emailService.enviarComunicado(
+      titulo,
+      mensagem,
+      destinatarios
+    );
+  }
+
+  // CRIAR COMUNICADO
+  async create(data: CreateComunicadoData) {
     if (
+      !data ||
       typeof data.titulo !== "string" ||
       typeof data.mensagem !== "string" ||
       !data.titulo.trim() ||
@@ -26,22 +45,9 @@ export class ComunicadoService {
       },
     });
 
-    const moradores = await prisma.morador.findMany({
-      select: {
-        email: true,
-      },
-    });
-
-    const emailService = new EmailService();
-
-    const destinatarios = process.env.RESEND_TEST_EMAIL
-      ? [process.env.RESEND_TEST_EMAIL]
-      : [];
-
-    const notificacoes = await emailService.enviarComunicado(
-      comunicado.titulo,
-      comunicado.mensagem,
-      destinatarios
+    const notificacoes = await this.notificar(
+      `Novo comunicado: ${comunicado.titulo}`,
+      comunicado.mensagem
     );
 
     return {
@@ -50,16 +56,22 @@ export class ComunicadoService {
     };
   }
 
+  // LISTAR COMUNICADOS
   async findAll() {
-    return await prisma.comunicado.findMany({
-      orderBy: {
-        criadoEm: "desc",
-      },
+    return prisma.comunicado.findMany({
+      orderBy: [
+        {
+          atualizadoEm: "desc",
+        },
+        {
+          id: "desc",
+        },
+      ],
     });
   }
 
+  // BUSCAR COMUNICADO POR ID
   async findById(id: number) {
-
     if (!Number.isSafeInteger(id) || id <= 0) {
       throw new Error("ID inválido");
     }
@@ -77,12 +89,12 @@ export class ComunicadoService {
     return comunicado;
   }
 
+  // ATUALIZAR COMUNICADO E ENVIAR E-MAIL
   async update(
     id: number,
     titulo: string,
     mensagem: string
   ) {
-
     if (!Number.isSafeInteger(id) || id <= 0) {
       throw new Error("ID inválido");
     }
@@ -98,7 +110,8 @@ export class ComunicadoService {
 
     await this.findById(id);
 
-    return await prisma.comunicado.update({
+    // Atualizar comunicado no PostgreSQL
+    const comunicado = await prisma.comunicado.update({
       where: {
         id,
       },
@@ -107,10 +120,21 @@ export class ComunicadoService {
         mensagem: mensagem.trim(),
       },
     });
+
+    // Notificar sobre a atualização
+    const notificacoes = await this.notificar(
+      `Comunicado atualizado: ${comunicado.titulo}`,
+      comunicado.mensagem
+    );
+
+    return {
+      comunicado,
+      notificacoes,
+    };
   }
 
+  // EXCLUIR COMUNICADO
   async delete(id: number) {
-
     await this.findById(id);
 
     await prisma.comunicado.delete({

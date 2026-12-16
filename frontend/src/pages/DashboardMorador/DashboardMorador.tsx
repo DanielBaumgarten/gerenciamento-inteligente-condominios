@@ -16,6 +16,7 @@ interface Comunicado {
   titulo: string;
   mensagem: string;
   criadoEm: string;
+  atualizadoEm?: string;
 }
 
 interface Usuario {
@@ -269,9 +270,13 @@ export default function DashboardMorador() {
                       className="morador-comunicado-card"
                       key={comunicado.id}
                     >
-                      <small>
-                        {formatarData(comunicado.criadoEm)}
-                      </small>
+                  <small>
+                    {comunicado.atualizadoEm &&
+                    new Date(comunicado.atualizadoEm).getTime() >
+                      new Date(comunicado.criadoEm).getTime() + 1000
+                      ? `Atualizado em ${formatarData(comunicado.atualizadoEm)}`
+                      : `Publicado em ${formatarData(comunicado.criadoEm)}`}
+                  </small>
 
                       <h3>{comunicado.titulo}</h3>
 
