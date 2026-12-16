@@ -15,8 +15,9 @@ router.get(
   "/me",
   authMiddleware,
   (req, res) => {
-    return res.json({
+    res.status(200).json({
       userId: req.userId,
+      perfil: req.userPerfil,
     });
   }
 );

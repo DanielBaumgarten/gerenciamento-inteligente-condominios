@@ -1,11 +1,11 @@
-import type { ReactNode } from "react";
-
 import {
   BrowserRouter,
   Navigate,
   Route,
   Routes,
 } from "react-router-dom";
+
+import ProtectedRoute from "../components/ProtectedRoutes";
 
 import Login from "../pages/Login/Login";
 import DashboardSindico from "../pages/DashboardSindico/DashboardSindico";
@@ -15,10 +15,8 @@ import GestaoOcorrencias from "../pages/GestaoOcorrencias/GestaoOcorrencias";
 import GestaoMoradores from "../pages/GestaoMoradores/GestaoMoradores";
 import GestaoComunicados from "../pages/GestaoComunicados/GestaoComunicados";
 
-// Perfis disponíveis no sistema
 type Perfil = "MORADOR" | "SINDICO";
 
-// Recupera o perfil do usuário autenticado
 function obterPerfil(): Perfil | null {
   const token = sessionStorage.getItem("token");
   const usuarioSalvo = sessionStorage.getItem("usuario");
@@ -43,46 +41,12 @@ function obterPerfil(): Perfil | null {
   return null;
 }
 
-// Protege as rotas conforme o perfil
-function RotaProtegida({
-  perfil,
-  children,
-}: {
-  perfil: Perfil;
-  children: ReactNode;
-}) {
-  const perfilAtual = obterPerfil();
-
-  // Usuário não autenticado
-  if (!perfilAtual) {
-    return <Navigate to="/login" replace />;
-  }
-
-  // Usuário tentando acessar outro perfil
-  if (perfilAtual !== perfil) {
-    return (
-      <Navigate
-        to={
-          perfilAtual === "SINDICO"
-            ? "/sindico/dashboard"
-            : "/morador/dashboard"
-        }
-        replace
-      />
-    );
-  }
-
-  return <>{children}</>;
-}
-
-// Rotas da aplicação
 export default function AppRoutes() {
   const perfil = obterPerfil();
 
   return (
     <BrowserRouter>
       <Routes>
-
         {/* ROTA INICIAL */}
         <Route
           path="/"
@@ -112,19 +76,39 @@ export default function AppRoutes() {
         <Route
           path="/sindico/dashboard"
           element={
-            <RotaProtegida perfil="SINDICO">
+            <ProtectedRoute perfil="SINDICO">
               <DashboardSindico />
-            </RotaProtegida>
+            </ProtectedRoute>
           }
         />
 
-        {/* GESTÃO DE OCORRÊNCIAS DO SÍNDICO */}
+        {/* GESTÃO DE OCORRÊNCIAS */}
         <Route
           path="/sindico/ocorrencias"
           element={
-            <RotaProtegida perfil="SINDICO">
+            <ProtectedRoute perfil="SINDICO">
               <GestaoOcorrencias />
-            </RotaProtegida>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* GESTÃO DE MORADORES */}
+        <Route
+          path="/sindico/moradores"
+          element={
+            <ProtectedRoute perfil="SINDICO">
+              <GestaoMoradores />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* GESTÃO DE COMUNICADOS */}
+        <Route
+          path="/sindico/comunicados"
+          element={
+            <ProtectedRoute perfil="SINDICO">
+              <GestaoComunicados />
+            </ProtectedRoute>
           }
         />
 
@@ -132,9 +116,9 @@ export default function AppRoutes() {
         <Route
           path="/morador/dashboard"
           element={
-            <RotaProtegida perfil="MORADOR">
+            <ProtectedRoute perfil="MORADOR">
               <DashboardMorador />
-            </RotaProtegida>
+            </ProtectedRoute>
           }
         />
 
@@ -142,9 +126,9 @@ export default function AppRoutes() {
         <Route
           path="/morador/nova-ocorrencia"
           element={
-            <RotaProtegida perfil="MORADOR">
+            <ProtectedRoute perfil="MORADOR">
               <NovaOcorrencia />
-            </RotaProtegida>
+            </ProtectedRoute>
           }
         />
 
@@ -153,27 +137,6 @@ export default function AppRoutes() {
           path="*"
           element={<Navigate to="/" replace />}
         />
-
-        {/* GESTÃO DE MORADORES DO SÍNDICO */}
-        <Route
-          path="/sindico/moradores"
-          element={
-            <RotaProtegida perfil="SINDICO">
-              <GestaoMoradores />
-            </RotaProtegida>
-          }
-        />
-        
-        {/* GESTÃO DE COMUNICADOS DO SÍNDICO */}
-        <Route
-          path="/sindico/comunicados"
-          element={
-            <RotaProtegida perfil="SINDICO">
-              <GestaoComunicados />
-            </RotaProtegida>
-          }
-        />
-
       </Routes>
     </BrowserRouter>
   );
