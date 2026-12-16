@@ -5,8 +5,31 @@ export class FotoOcorrenciaController {
   async upload(req: Request, res: Response): Promise<void> {
     try {
       const ocorrenciaId = Number(req.params.id);
+      const arquivos = req.files as Express.Multer.File[] | undefined;
 
-      const arquivos = req.files as Express.Multer.File[];
+      // Validar o ID da ocorrência
+      if (!Number.isSafeInteger(ocorrenciaId) || ocorrenciaId <= 0) {
+        res.status(400).json({
+          error: "ID da ocorrência inválido",
+        });
+        return;
+      }
+
+      // Verificar se foram enviadas imagens
+      if (!arquivos || arquivos.length === 0) {
+        res.status(400).json({
+          error: "Nenhuma imagem enviada",
+        });
+        return;
+      }
+
+      // Validar a quantidade de imagens
+      if (arquivos.length > 2) {
+        res.status(400).json({
+          error: "Máximo de duas imagens por envio",
+        });
+        return;
+      }
 
       const service = new FotoOcorrenciaService();
 
@@ -20,20 +43,48 @@ export class FotoOcorrenciaController {
         message: "Fotos enviadas com sucesso",
         fotos,
       });
+
     } catch (error) {
-    const mensagem =
-    error instanceof Error
-      ? error.message
-      : "Erro interno";
+      const mensagem =
+        error instanceof Error ? error.message : "";
 
-  const status =
-    mensagem === "Ocorrência não encontrada" ? 404 :
-    mensagem === "Acesso negado" ? 403 :
-    mensagem === "Erro interno" ? 500 : 400;
+      // Ocorrência inexistente
+      if (mensagem === "Ocorrência não encontrada") {
+        res.status(404).json({
+          error: mensagem,
+        });
+        return;
+      }
 
-  res.status(status).json({
-    error: status === 500 ? "Erro interno" : mensagem,
-  });
-}
+      // Ocorrência pertence a outro morador
+      if (mensagem === "Acesso negado") {
+        res.status(403).json({
+          error: mensagem,
+        });
+        return;
+      }
+
+      // Erros de validação conhecidos
+      const errosValidacao = [
+        "ID da ocorrência inválido",
+        "Nenhuma imagem enviada",
+        "Máximo de duas imagens por envio",
+        "Esta ocorrência permite no máximo duas fotos",
+      ];
+
+      if (errosValidacao.includes(mensagem)) {
+        res.status(400).json({
+          error: mensagem,
+        });
+        return;
+      }
+
+      // Erros inesperados do Prisma ou Cloudinary
+      console.error("Erro interno no upload de fotos:", error);
+
+      res.status(500).json({
+        error: "Erro interno ao enviar as fotos.",
+      });
+    }
   }
 }
