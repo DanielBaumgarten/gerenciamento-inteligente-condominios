@@ -155,6 +155,66 @@ export class MoradorController {
     }
   }
 
+  async alterarMinhaSenha(
+  req: Request,
+  res: Response
+): Promise<void> {
+  try {
+    const {
+      senhaAtual,
+      novaSenha,
+      confirmarSenha,
+    } = req.body ?? {};
+
+    const resultado = await moradorService.alterarMinhaSenha(
+      req.userId,
+      senhaAtual,
+      novaSenha,
+      confirmarSenha
+    );
+
+    res.status(200).json(resultado);
+
+  } catch (error) {
+    const mensagem =
+      error instanceof Error ? error.message : "";
+
+    const errosValidacao = [
+      "Preencha todos os campos de senha",
+      "A nova senha deve ter pelo menos 8 caracteres",
+      "As novas senhas não coincidem",
+      "A nova senha deve ser diferente da senha atual",
+    ];
+
+    if (errosValidacao.includes(mensagem)) {
+      res.status(400).json({
+        error: mensagem,
+      });
+      return;
+    }
+
+    if (mensagem === "Senha atual incorreta") {
+      res.status(401).json({
+        error: mensagem,
+      });
+      return;
+    }
+
+    if (mensagem === "Morador não encontrado") {
+      res.status(404).json({
+        error: mensagem,
+      });
+      return;
+    }
+
+    console.error("Erro ao alterar senha:", error);
+
+    res.status(500).json({
+      error: "Erro interno do servidor.",
+    });
+  }
+}
+
   // EXCLUIR MORADOR
   async delete(req: Request, res: Response): Promise<void> {
     try {
