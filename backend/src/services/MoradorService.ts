@@ -172,6 +172,74 @@ export class MoradorService {
     });
   }
 
+  async alterarMinhaSenha(
+  moradorId: number,
+  senhaAtual: string,
+  novaSenha: string,
+  confirmarSenha: string
+) {
+  if (
+    typeof senhaAtual !== "string" ||
+    typeof novaSenha !== "string" ||
+    typeof confirmarSenha !== "string"
+  ) {
+    throw new Error("Preencha todos os campos de senha");
+  }
+
+  if (!senhaAtual || !novaSenha || !confirmarSenha) {
+    throw new Error("Preencha todos os campos de senha");
+  }
+
+  if (novaSenha.length < 8) {
+    throw new Error(
+      "A nova senha deve ter pelo menos 8 caracteres"
+    );
+  }
+
+  if (novaSenha !== confirmarSenha) {
+    throw new Error("As novas senhas não coincidem");
+  }
+
+  if (senhaAtual === novaSenha) {
+    throw new Error(
+      "A nova senha deve ser diferente da senha atual"
+    );
+  }
+
+  const morador = await prisma.morador.findUnique({
+    where: {
+      id: moradorId,
+    },
+  });
+
+  if (!morador) {
+    throw new Error("Morador não encontrado");
+  }
+
+  const senhaValida = await bcrypt.compare(
+    senhaAtual,
+    morador.senha
+  );
+
+  if (!senhaValida) {
+    throw new Error("Senha atual incorreta");
+  }
+
+  const novaSenhaHash = await bcrypt.hash(novaSenha, 12);
+
+  await prisma.morador.update({
+    where: {
+      id: moradorId,
+    },
+    data: {
+      senha: novaSenhaHash,
+    },
+  });
+
+  return {
+    message: "Senha alterada com sucesso",
+  };
+}
   // EXCLUIR MORADOR
   async delete(id: number) {
     if (!Number.isSafeInteger(id) || id <= 0) {
